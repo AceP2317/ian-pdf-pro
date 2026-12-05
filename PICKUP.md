@@ -13,7 +13,7 @@ gates, and reached the next session only if the operator retyped it.
 1. **This file** — the live worklist.
 2. **`CLAUDE.md`** — the durable contract. The PATH block and the ten constraints are the parts
    that bite; four of them are things a session gets wrong by default.
-3. **`docs/BUILD_PLAN.md`** — scope, the feature→library→licence table, seven phases each with a
+3. **`docs/BUILD_PLAN.md`** — scope, the feature→library→license table, seven phases each with a
    written acceptance gate, and five ranked risks.
 
 ## State
@@ -94,6 +94,10 @@ Doing neither leaves the repo asserting something untrue.
 
 ## 3. Unstarted, and already specified
 
+**First, the 11 Dependabot alerts (his pick, 2026-12-05).** The repo is public: 1 high in runtime
+scope (`pdfjs-dist`) and 4 high in development scope. Update the packages, run the suites, and push.
+Count: `gh api --paginate 'repos/AceP2317/ian-pdf-pro/dependabot/alerts?state=open' --jq '.[].number' | wc -l`.
+
 `BUILD_PLAN.md` phases 3-6, each with its acceptance gate written: **Phase 3** fill & sign ·
 **Phase 4** OCR & convert · **Phase 5** the premium tier (encrypt, watermark, compress, compare,
 metadata, redaction) · **Phase 6** distribution. This is a written forward plan, not a backlog to
@@ -106,7 +110,7 @@ yet. Both are Phase 4-6 deliverables, so that is expected, not broken.
 
 - **The main bundle is 1,253 kB** (450 kB gzipped) and Vite warns on it. That is not cosmetic
   here: `BUILD_PLAN.md` ranks **Android WebView memory as the top risk**, and page rendering is
-  deliberately virtualised to ±2 pages for the same reason. Code-splitting is the named fix.
+  deliberately virtualized to ±2 pages for the same reason. Code-splitting is the named fix.
 - **`src-tauri/gen/android/` is generated AND committed** (50+ files including
   `gradle-wrapper.jar`). So a hand edit there looks like an ordinary diff in review.
   `CLAUDE.md`: never hand-edit the baked-in identifier — delete the tree and re-run
@@ -129,7 +133,7 @@ yet. Both are Phase 4-6 deliverables, so that is expected, not broken.
   `destroy()` on the loading task from `getDocument(...)`, not the document proxy; WASM must load
   via `WebAssembly.instantiate(arrayBuffer)` and never `instantiateStreaming` (MIME type under
   Tauri's custom scheme); the CSP in `src-tauri/tauri.conf.json` must not be nulled; rendering
-  stays virtualised.
+  stays virtualized.
 - **One in-code deferral, `ponytail:`-shaped without the token** —
   `src/features/viewer/highlight.ts` notes that search matches spanning two text-layer spans are
   missed, and names a real find controller as the fix.
@@ -140,7 +144,7 @@ yet. Both are Phase 4-6 deliverables, so that is expected, not broken.
 
 - **Deliberate scope cuts** (`BUILD_PLAN.md`): full reflow text editing, Office→PDF in v1, PKI
   signatures, and guaranteed PDF/A conformance are all OUT. Do not read them as gaps.
-- **Permissive licences only** — MIT/Apache/BSD/ISC. **AGPL is banned**, which rules out
+- **Permissive licenses only** — MIT/Apache/BSD/ISC. **AGPL is banned**, which rules out
   PyMuPDF and Ghostscript. The repo exists to be handed to colleagues, so this is a
   distribution constraint, not a preference.
 - **Port 1420 is the Tauri dev contract**, pinned with `strictPort: true` in `vite.config.ts`
