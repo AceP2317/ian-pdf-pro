@@ -1,6 +1,6 @@
 # ▶▶ NEXT SESSION — DO FIRST
 
-Live worklist for `Ian-PDF-Pro`. **Replaced whole at each wrap — never appended to.**
+Live worklist for `Ian-PDF-Pro`. **Edited one item at a time — never appended to.**
 Superseded content moves to `docs/session-log.md` (which does not exist yet — create it at the
 first wrap that has narrative to move).
 
