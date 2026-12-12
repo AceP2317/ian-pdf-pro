@@ -16,31 +16,6 @@ gates, and reached the next session only if the operator retyped it.
 3. **`docs/BUILD_PLAN.md`** — scope, the feature→library→license table, seven phases each with a
    written acceptance gate, and five ranked risks.
 
-## 1. CLOSED 2026-08-15 — the finding that outranked the feature work: two suites were asserted and did not exist
-
-`docs/BUILD_PLAN.md` records Phase 1 as verified by *"an automated Node suite over
-`core/pdf-ops.ts`"* and Phase 2 by *"a 26-check Node suite"*; commit `529bc62` repeats the
-26-check claim.
-
-**Neither suite is in the repo.** There is no `test` script in `package.json`, no test runner,
-and no test file anywhere. They were run as throwaway scripts and never committed.
-
-So two phases are recorded as verified by evidence nobody can re-run. That is worse than having
-no tests, because the document says the work is checked. **A stale fact can be diffed against
-reality; a deleted proof cannot.** Filed as `L-010` in `~/.claude/LEDGER.md`.
-
-Pick one, and say which in the wrap:
-
-- **Rewrite the suites and commit them.** The claims name exactly what they covered
-  (reorder/rotate/delete/merge/extract over 100 pages including intrinsic-`/Rotate`
-  composition; dict structure, AP streams, popup linkage, reorder-following, pdf.js parse with
-  `hasAppearance=true`). That is a specification, so this is recoverable work rather than
-  invention.
-- **Or downgrade the claims** to "manually checked on <date>" and accept the phases as
-  unverified in writing.
-
-Doing neither leaves the repo asserting something untrue.
-
 ## 3. Unstarted, and already specified
 
 **First, the 11 Dependabot alerts (his pick, 2026-12-05).** The repo is public: 1 high in runtime
