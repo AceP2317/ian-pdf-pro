@@ -32,6 +32,11 @@ if [ ! -f "$CHECK" ]; then
   exit 1
 fi
 
+# IT RUNS IN ITS OWN REPOSITORY, WHEREVER IT WAS STARTED, because the shared checker reads the
+# staged files of the folder it starts in. Started anywhere else it read the wrong place (2026-12-19).
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+cd "$ROOT" || { printf "FAIL %s - could not enter its repository at %s\n" "$NAME" "$ROOT"; exit 1; }
+
 # THE CONTROL RUNS FIRST. It exercises the version comparison against fixed inputs — the pdfjs
 # pin that shipped among them — with no network and no git, so it costs milliseconds. A sweep
 # from a comparison that always answers "reachable" would pass on the very tree it exists to

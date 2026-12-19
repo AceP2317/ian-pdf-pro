@@ -21,6 +21,12 @@ set -uo pipefail
 NAME="what-the-registry-has-moved-past"
 CHECK="$HOME/.claude/dep-freshness.mjs"
 
+# IT RUNS IN ITS OWN REPOSITORY, WHEREVER IT WAS STARTED. The shared checker reads package.json from
+# the folder it starts in, and the night run starts every check in an empty folder. Until 2026-12-19
+# this read that empty folder in all 24 repositories and printed ok in about 300 ms, having read nothing.
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+cd "$ROOT" || { printf "FAIL %s - could not enter its repository at %s\n" "$NAME" "$ROOT"; exit 1; }
+
 if [ ! -f "$CHECK" ]; then
   printf "FAIL %s - the shared checker is missing from %s\n" "$NAME" "$CHECK"
   exit 1
@@ -36,5 +42,21 @@ case "$canary_out" in
     exit 1 ;;
 esac
 
-node "$CHECK" --sweep 2>&1
+# OK ONLY WHEN THE LOOKUP ANSWERED. Until 2026-12-18 this printed ok after any exit, so a lookup that
+# crashed in 24 repositories read exactly like one that found everything current. Packages behind
+# still pass, by the 2026-09-17 call; a crash, silence or an unanswered package does not.
+out="$(node "$CHECK" --sweep 2>&1)"; rc=$?
+[ -n "$out" ] && printf '%s\n' "$out"
+if [ "$rc" -ne 0 ]; then
+  printf "FAIL %s - the lookup exited %s, so nothing above was checked\n" "$NAME" "$rc"
+  exit 1
+fi
+if [ -f package.json ] && [ -z "$out" ]; then
+  printf "FAIL %s - the lookup gave no answer for this project's package.json\n" "$NAME"
+  exit 1
+fi
+case "$out" in *"NOT CHECKED"*)
+  printf "FAIL %s - the registry gave no answer for a package marked NOT CHECKED above\n" "$NAME"
+  exit 1 ;;
+esac
 printf "ok   %s\n" "$NAME"
