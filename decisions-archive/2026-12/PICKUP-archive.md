@@ -98,3 +98,17 @@ artifact over.
   and matched by `devUrl` in `tauri.conf.json`. Registered in `~/dev/PORTS.md`.
 - **The folder is space-free on purpose.** Renamed from a spaced name on 2026-07-05 because
   spaces tear paths in half in shell pipelines. The old path is dead — never reference it.
+
+## 3. Unstarted, and already specified
+
+**First, the 11 Dependabot alerts (his pick, 2026-12-05).** The repo is public: 1 high in runtime
+scope (`pdfjs-dist`) and 4 high in development scope. Update the packages, run the suites, and push.
+Count: `gh api --paginate 'repos/AceP2317/ian-pdf-pro/dependabot/alerts?state=open' --jq '.[].number' | wc -l`.
+
+`BUILD_PLAN.md` phases 3-6, each with its acceptance gate written: **Phase 3** fill & sign ·
+**Phase 4** OCR & convert · **Phase 5** the premium tier (encrypt, watermark, compress, compare,
+metadata, redaction) · **Phase 6** distribution. This is a written forward plan, not a backlog to
+invent — work it in order.
+
+`docs/DISTRIBUTION.md` and `src/workers/` are referenced by `BUILD_PLAN.md` and do not exist
+yet. Both are Phase 4-6 deliverables, so that is expected, not broken.
